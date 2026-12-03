@@ -14,6 +14,9 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+// Set to true when product websites should be linked again.
+const SHOW_PRODUCT_WEBSITES = false;
+
 // Helper function to get color classes - all using green theme like About page
 const getColorClasses = () => {
   return {
@@ -406,7 +409,7 @@ function ProductModal({ product, isOpen, onClose, setShowComingSoon }: { product
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-gray-200">
-            {!product.comingSoon && product.website ? (
+            {SHOW_PRODUCT_WEBSITES && !product.comingSoon && product.website ? (
               <a
                 href={product.website}
                 target="_blank"
@@ -416,7 +419,7 @@ function ProductModal({ product, isOpen, onClose, setShowComingSoon }: { product
                 Visit Website
                 <ExternalLink className="h-5 w-5" />
               </a>
-            ) : (
+            ) : SHOW_PRODUCT_WEBSITES ? (
               <button
                 onClick={(e) => {
                   e.preventDefault();
@@ -427,6 +430,13 @@ function ProductModal({ product, isOpen, onClose, setShowComingSoon }: { product
                 Visit Website
                 <ExternalLink className="h-5 w-5" />
               </button>
+            ) : (
+              <div
+                className={`flex-1 px-6 py-3 ${colorClasses.bg} text-white rounded-lg font-semibold flex items-center justify-center gap-2 cursor-default select-none`}
+                aria-disabled="true"
+              >
+                Launching Soon
+              </div>
             )}
             <button
               onClick={onClose}
@@ -517,7 +527,7 @@ export default function Products() {
                         Learn More
                         <ArrowRight className="h-4 w-4" />
                       </button>
-                      {!product.comingSoon && product.website ? (
+                      {SHOW_PRODUCT_WEBSITES && !product.comingSoon && product.website ? (
                         <a
                           href={product.website}
                           target="_blank"
@@ -527,7 +537,7 @@ export default function Products() {
                           Visit Website
                           <ExternalLink className="h-4 w-4" />
                         </a>
-                      ) : (
+                      ) : SHOW_PRODUCT_WEBSITES ? (
                         <button
                           onClick={(e) => {
                             e.preventDefault();
@@ -538,6 +548,13 @@ export default function Products() {
                           Visit Website
                           <ExternalLink className="h-4 w-4" />
                         </button>
+                      ) : (
+                        <div
+                          className={`w-full px-4 py-2.5 border-2 ${colorClasses.border} ${colorClasses.icon} rounded-lg font-semibold flex items-center justify-center gap-2 cursor-default select-none`}
+                          aria-disabled="true"
+                        >
+                          Launching Soon
+                        </div>
                       )}
                     </div>
                   </div>

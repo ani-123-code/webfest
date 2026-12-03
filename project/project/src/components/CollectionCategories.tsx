@@ -1,4 +1,4 @@
-import { Cpu, Zap, Battery, Car, Recycle } from 'lucide-react';
+import { Cpu, Zap, Battery, Car, Recycle, FlaskConical, Pill } from 'lucide-react';
 
 const categories = [
   {
@@ -12,19 +12,29 @@ const categories = [
     description: 'Appliances, motors, and electrical equipment'
   },
   {
-    title: 'Battery',
+    title: 'Batteries',
     icon: Battery,
     description: 'All types of batteries and power cells'
   },
   {
-    title: 'Tyre & Oil',
+    title: 'Tyres and Oil',
     icon: Car,
-    description: 'Vehicle tires and used oils'
+    description: 'Vehicle tyres and used oil'
   },
   {
     title: 'Plastics',
     icon: Recycle,
     description: 'Recyclable plastics and polymer materials'
+  },
+  {
+    title: 'Chemicals',
+    icon: FlaskConical,
+    description: 'Industrial and household chemicals collected for safe recycling'
+  },
+  {
+    title: 'Medicines',
+    icon: Pill,
+    description: 'Expired and unused medicines collected for responsible recycling'
   }
 ];
 
@@ -40,12 +50,12 @@ export default function CollectionCategories() {
           </h2>
           <div className="h-1 w-32 mx-auto bg-gradient-to-r from-green-500 to-emerald-500 rounded-full mb-6"></div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            A wide range of items for safe and responsible recycling
+            We collect a wide range of materials for safe and responsible recycling.
           </p>
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-10 text-center">
           {categories.map((category) => (
             <div key={category.title} className="group flex flex-col items-center transition-all">
               <div className="bg-green-100 rounded-2xl p-4 inline-flex items-center justify-center mb-4 group-hover:bg-green-200 transition-colors">
